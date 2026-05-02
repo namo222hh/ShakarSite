@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shakar Rasoul | NaMo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: #d4af37;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle at top right, #1a1a1a, #000);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            transition: 0.3s;
+        }
+
+        /* Language Switcher */
+        .lang-wrapper {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .lang-trigger {
+            background: var(--accent);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .lang-menu {
+            position: absolute;
+            top: 55px;
+            right: 0;
+            background: #1a1a1a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: none;
+            width: 160px;
+        }
+
+        .lang-menu.active { display: block; }
+
+        .lang-option {
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .lang-option:hover { background: var(--glass); color: var(--accent); }
+        .flag { width: 20px; }
+
+        /* Card Design */
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+        }
+
+        .profile-frame {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, var(--accent), transparent);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #000;
+        }
+
+        h1 { font-size: 1.8rem; margin-bottom: 5px; }
+        .titles { color: var(--accent); font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 25px; display: block; font-weight: 600; }
+
+        .bio { font-size: 0.95rem; color: #ccc; line-height: 1.6; margin-bottom: 30px; min-height: 80px; }
+
+        .links-grid { display: grid; gap: 15px; }
+
+        .link-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            padding: 16px 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .link-card:hover {
+            background: var(--glass);
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .link-card i { font-size: 1.3rem; margin-right: 15px; width: 25px; color: var(--accent); }
+        
+        /* RTL support for Kurdish/Arabic */
+        [dir="rtl"] .link-card i { margin-right: 0; margin-left: 15px; }
+        [dir="rtl"] .link-card:hover { transform: translateX(-5px); }
+
+        .footer { margin-top: 40px; font-size: 0.7rem; color: #555; letter-spacing: 2px; }
+    </style>
+</head>
+<body id="body">
+
+    <div class="lang-wrapper">
+        <div class="lang-trigger" onclick="toggleMenu()">
+            <i class="fas fa-globe"></i>
+        </div>
+        <div class="lang-menu" id="langMenu">
+            <div class="lang-option" onclick="changeLang('en')">
+                <img src="https://flagcdn.com/w20/gb.png" class="flag"> English
+            </div>
+            <div class="lang-option" onclick="changeLang('ku')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Flag_of_Kurdistan.svg/20px-Flag_of_Kurdistan.svg.png" class="flag"> Kurdish
+            </div>
+            <div class="lang-option" onclick="changeLang('ar')">
+                <img src="https://flagcdn.com/w20/iq.png" class="flag"> Arabic
+            </div>
+            <div class="lang-option" onclick="changeLang('de')">
+                <img src="https://flagcdn.com/w20/de.png" class="flag"> German
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="profile-frame">
+            <img src="https://i.ibb.co/XF3fD1m/shakar.jpg" alt="Shakar" class="profile-img">
+        </div>
+
+        <h1>Shakar Rasoul</h1>
+        <span class="titles">NaMo • Shako</span>
+
+        <p class="bio" id="bioText">
+            Pharmacy student by day, poet by night. I believe that medicine heals the body, but poetry heals the soul.
+        </p>
+
+        <div class="links-grid">
+            <a href="mailto:shakar.sorany@gmail.com" class="link-card">
+                <i class="fas fa-envelope"></i>
+                <span id="btn-email">Email Me</span>
+            </a>
+            <a href="https://www.facebook.com/share/18bHJzHQzv/" target="_blank" class="link-card">
+                <i class="fab fa-facebook"></i>
+                <span>Facebook</span>
+            </a>
+            <a href="https://www.instagram.com/shakar._.rasoul" target="_blank" class="link-card">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+            </a>
+            <a href="https://snapchat.com/t/kMEGdpFi" target="_blank" class="link-card">
+                <i class="fab fa-snapchat"></i>
+                <span>Snapchat</span>
+            </a>
+            <a href="https://www.tiktok.com/@shakar._.rasoul" target="_blank" class="link-card">
+                <i class="fab fa-tiktok"></i>
+                <span>TikTok</span>
+            </a>
+            <a href="https://youtube.com/@shakar._.rasoul" target="_blank" class="link-card">
+                <i class="fab fa-youtube"></i>
+                <span>YouTube</span>
+            </a>
+        </div>
+
+        <div class="footer" id="footerText">
+            EST. 2004 • SORAN, KURDISTAN
+        </div>
+    </div>
+
+    <script>
+        const trans = {
+            en: {
+                bio: "Pharmacy student by day, poet by night. I believe that medicine heals the body, but poetry heals the soul.",
+                email: "Email Me",
+                footer: "EST. 2004 • SORAN, KURDISTAN",
+                dir: "ltr"
+            },
+            ku: {
+                bio: "قوتابی دەرمانسازی و شاعیر. بڕوام وایە دەرمان جەستە چاک دەکاتەوە، بەڵام شیعر ڕۆح ئارام دەکاتەوە.",
+                email: "نامەم بۆ بنێرە",
+                footer: "٢٠٠٤ • سۆران، کوردستان",
+                dir: "rtl"
+            },
+            ar: {
+                bio: "طالب صيدلية نهاراً وشاعر ليلاً. أؤمن أن الطب يشفي الجسد، لكن الشعر يشفي الروح.",
+                email: "تواصل معي عبر البريد",
+                footer: "٢٠٠٤ • سوران، كردستان",
+                dir: "rtl"
+            },
+            de: {
+                bio: "Pharmaziestudent am Tag, Poet in der Nacht. Ich glaube, dass Medizin den Körper heilt, aber Poesie die Seele.",
+                email: "Schreib mir eine E-Mail",
+                footer: "GEB. 2004 • SORAN, KURDISTAN",
+                dir: "ltr"
+            }
+        };
+
+        function toggleMenu() {
+            document.getElementById('langMenu').classList.toggle('active');
+        }
+
+        function changeLang(lang) {
+            const data = trans[lang];
+            document.getElementById('bioText').innerText = data.bio;
+            document.getElementById('btn-email').innerText = data.email;
+            document.getElementById('footerText').innerText = data.footer;
+            document.getElementById('body').dir = data.dir;
+            document.getElementById('langMenu').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
